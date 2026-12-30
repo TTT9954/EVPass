@@ -1,0 +1,21 @@
+
+[package]
+name = "battery-registry"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+ckb-vm = []
+
+[[bin]]
+name = "battery-registry"
+path = "src/main.rs"
+test = false
+bench = false
+required-features = ["ckb-vm"]
+
+[dependencies]
+ckb-std = { version = "0.16.4", features = ["build-with-clang"] }
+
+[dev-dependencies]
+ckb-testtool = "1.1.1"
