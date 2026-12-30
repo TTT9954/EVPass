@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running tests\battery_registry.rs (target\debug\deps\battery_registry-83ad46e98059c707.exe)
+
+running 5 tests
+test rejects_registry_destruction ... ok
+test creates_empty_registry ... ok
+test rejects_modified_existing_id ... ok
+test rejects_duplicate_battery_id ... ok
+test appends_new_battery_id ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

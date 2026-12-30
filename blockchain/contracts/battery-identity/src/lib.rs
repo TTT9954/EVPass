@@ -1,4 +1,4 @@
-﻿#![no_std]
+#![no_std]
 
 pub const IDENTITY_SIZE: usize = 138;
 pub const IDENTITY_VERSION: u8 = 1;
@@ -44,11 +44,9 @@ impl BatteryIdentity {
         let model_hash = read_hash(&data[65..97]);
         let chemistry = data[97];
 
-        let rated_capacity_wh =
-            u32::from_le_bytes(data[98..102].try_into().unwrap());
+        let rated_capacity_wh = u32::from_le_bytes(data[98..102].try_into().unwrap());
 
-        let manufacture_date =
-            u32::from_le_bytes(data[102..106].try_into().unwrap());
+        let manufacture_date = u32::from_le_bytes(data[102..106].try_into().unwrap());
 
         let certificate_hash = read_hash(&data[106..138]);
 
