@@ -1,0 +1,27 @@
+warning: unexpected `cfg` condition value: `native-simulator`
+  --> src\main.rs:27:1
+   |
+27 | ckb_std::entry!(program_entry);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `ckb-vm`
+   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `$crate::debug` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+   = note: this warning originates in the macro `$crate::debug` which comes from the expansion of the macro `ckb_std::entry` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `native-simulator`
+  --> src\main.rs:27:1
+   |
+27 | ckb_std::entry!(program_entry);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `ckb-vm`
+   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `$crate::debug` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the macro `$crate::debug` which comes from the expansion of the macro `ckb_std::entry` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `battery-passport` (bin "battery-passport") generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 0.10s
