@@ -1,0 +1,24 @@
+[package]
+name = "battery-passport"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+ckb-vm = []
+
+[lib]
+crate-type = ["rlib"]
+
+[[bin]]
+name = "battery-passport"
+path = "src/main.rs"
+test = false
+bench = false
+required-features = ["ckb-vm"]
+
+[dependencies]
+ckb-std = { version = "0.16.4", features = ["build-with-clang"] }
+
+[dev-dependencies]
+ckb-testtool = "1.1.1"
+ckb-system-scripts = "0.6.0"
