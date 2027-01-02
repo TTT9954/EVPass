@@ -1,75 +1,116 @@
-# React + TypeScript + Vite
+# EVPass Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The EVPass frontend is a React + TypeScript web application built with Vite. It provides the current prototype interface for viewing an EV battery fleet and its Battery Passport information.
 
-Currently, two official plugins are available:
+> **Current data status:** The dashboard uses sample/demo data. Live CKB queries, deployed EVPass contract verification, backend APIs and live BMS telemetry are not connected yet. Do not treat displayed SOC, SOH, battery status or blockchain status as verified production data.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features in the current prototype
 
-## React Compiler
+- EV battery fleet overview and summary metrics.
+- Battery inventory with illustrative battery information.
+- SOC and SOH indicators using sample values.
+- Battery Passport presentation with identity, specification, health, ownership and lifecycle sections.
+- CKB status messaging that distinguishes demo/not-connected status from verified on-chain data.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The frontend is a UI prototype at this stage. Backend integration, live CKB cell queries and transaction submission are planned work.
 
-## Expanding the ESLint configuration
+## Technology
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React
+- TypeScript
+- Vite
+- Lucide React icons
+- ESLint
+- pnpm
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Exact dependency versions are maintained in `package.json` and `pnpm-lock.yaml`.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Requirements
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js version compatible with the Vite version declared in `package.json`.
+- pnpm.
 
+## Install
+
+From the repository root:
+
+```powershell
+cd frontend
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Run the development server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+pnpm dev
 ```
+
+Open the local URL printed by Vite in the terminal. The default is usually `http://localhost:5173/`.
+
+## Production build
+
+```powershell
+pnpm build
+```
+
+This runs the TypeScript project build and creates the production bundle in `dist/`.
+
+## Lint
+
+```powershell
+pnpm lint
+```
+
+## Preview the production build
+
+```powershell
+pnpm preview
+```
+
+## Current source layout
+
+```text
+frontend/
+├── public/             # Public static assets
+├── src/
+│   ├── assets/         # Images and static assets
+│   ├── App.tsx         # Main application UI
+│   ├── App.css         # Application styles
+│   ├── index.css       # Global styles
+│   └── main.tsx        # React entry point
+├── index.html
+├── package.json
+├── pnpm-lock.yaml
+├── tsconfig*.json
+└── vite.config.ts
+```
+
+## Planned integration
+
+The intended integration path is:
+
+```text
+React frontend
+      |
+      v
+EVPass backend / application API
+      |
+      +---- CKB SDK and RPC
+      |        ├── Battery Registry queries
+      |        ├── Battery Identity verification
+      |        └── Battery Passport queries and transactions
+      |
+      +---- Off-chain battery / BMS data service
+```
+
+The sequence planned for implementation is:
+
+1. Add a backend/API client and explicit loading/error states.
+2. Connect to CKB Testnet and display the real network/tip status.
+3. Query Battery Registry cells and list registered Battery IDs.
+4. Resolve and verify associated Battery Identity cells.
+5. Resolve Battery Passport cells and display lifecycle/ownership data.
+6. Add wallet/transaction signing and submission flows.
+7. Integrate simulated BMS readings, clearly labelled as off-chain data.
+
+Until the contracts are deployed and their script hashes, arguments and cells are verified on the target network, the UI must continue to identify blockchain information as demo or not connected.
